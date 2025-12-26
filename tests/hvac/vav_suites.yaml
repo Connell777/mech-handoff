@@ -1,0 +1,8 @@
+- description: "Standard Clean VAV Schedule"
+  vars:
+    image_url: "file://tests/hvac/images/vav_schedule_01.png"
+  
+  # Assert using your Python logic
+  assert:
+    - type: python
+      value: "file://tests/hvac/assert_vav.py"

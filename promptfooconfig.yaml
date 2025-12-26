@@ -1,0 +1,37 @@
+description: "Mechanical Analyst V1 - Equipment Extraction"
+
+# Point to the Python file
+prompts: 
+  - prompts/equipment_analyst.py:format_image_prompt
+
+evaluateOptions:
+  maxConcurrency: 1   # Only run 1 test at a time
+  delay: 1000         # Wait 1 second between requests
+
+providers:
+  # 1. Anthropic (UPDATED ID)
+  # Changed from '20240620' to '20241022' (New 3.5 Sonnet)
+  - id: anthropic:messages:claude-sonnet-4-5-20250929
+    config:
+      max_tokens: 4096
+      temperature: 0
+      stream: true
+  
+  # 2. xAI (Grok)
+  # - id: openai:chat:grok-beta
+  #   config:
+  #     apiBaseUrl: grok-4-0709
+  #     apiKeyEnvar: XAI_API_KEY
+  #     max_tokens: 4096
+  #     temperature: 0
+  #     thinking:
+  #       type: 'disabled'
+
+  # 3. Google (Gemini)
+  - id: google:gemini-2.5-flash
+    config:
+      maxOutputTokens: 4096
+      temperature: 0
+
+tests: 
+  - tests/hvac/vav_suites.yaml
